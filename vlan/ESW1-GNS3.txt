@@ -1,0 +1,23 @@
+enable
+configure terminal
+hostname ESW1
+end
+vlan database
+vtp transparent
+vlan 10 name VLAN10
+exit
+configure terminal
+interface FastEthernet1/1
+switchport mode access
+switchport access vlan 10
+spanning-tree portfast
+no shutdown
+exit
+interface FastEthernet1/5
+switchport mode trunk
+switchport trunk native vlan 1
+switchport trunk allowed vlan add 10
+no shutdown
+exit
+end
+write memory
